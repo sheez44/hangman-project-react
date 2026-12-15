@@ -1,0 +1,30 @@
+:root {
+    --bg-color-message-default: #7A5EA7;
+    --bg-color-message-success: #10A95B;
+    --bg-color-message-error: #BA2A2A;
+}
+
+
+.game-message-container {
+    background-color: var(--bg-color-message-success);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 60px;
+    margin: 0 0 36px;
+    border-radius: 4px;
+
+    > * {
+        margin: 0;
+        color: #F9F4DA;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+
+    p {
+        font-size: 16px;
+    }
+}
