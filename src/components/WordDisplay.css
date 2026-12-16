@@ -1,5 +1,8 @@
 .current-word-container {
     margin-bottom: 64px;
+    display: flex;
+    justify-content: center;
+    gap: 2px;
 
     .letter-tile {
         background-color: #323232;

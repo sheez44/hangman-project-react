@@ -1,5 +1,5 @@
-.current-word-container {
+main {
     display: flex;
-    justify-content: center;
-    gap: 2px;
+    flex-direction: column;
+    align-items: center;
 }
