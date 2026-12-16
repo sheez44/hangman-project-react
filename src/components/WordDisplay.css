@@ -1,12 +1,16 @@
-.letter-tile {
-    background-color: #323232;
-    border-bottom: 1px solid #f9f4da;
-    height: 40px;
-    width: 40px;
-    font-size: 18px;
-    font-weight: bold;
-    color: #f9f4da;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+.current-word-container {
+    margin-bottom: 64px;
+
+    .letter-tile {
+        background-color: #323232;
+        border-bottom: 1px solid #f9f4da;
+        height: 40px;
+        width: 40px;
+        font-size: 18px;
+        font-weight: bold;
+        color: #f9f4da;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
 }
