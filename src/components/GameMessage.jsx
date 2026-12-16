@@ -1,4 +1,4 @@
-import "./GameMessage.css"
+import './GameMessage.css';
 
 export default function GameMessage() {
     return (
@@ -6,5 +6,5 @@ export default function GameMessage() {
             <h2>You win!</h2>
             <p>Well done! 🎉</p>
         </section>
-    )
+    );
 }

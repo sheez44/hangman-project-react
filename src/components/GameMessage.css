@@ -1,9 +1,8 @@
 :root {
-    --bg-color-message-default: #7A5EA7;
-    --bg-color-message-success: #10A95B;
-    --bg-color-message-error: #BA2A2A;
+    --bg-color-message-default: #7a5ea7;
+    --bg-color-message-success: #10a95b;
+    --bg-color-message-error: #ba2a2a;
 }
-
 
 .game-message-container {
     background-color: var(--bg-color-message-success);
@@ -17,7 +16,7 @@
 
     > * {
         margin: 0;
-        color: #F9F4DA;
+        color: #f9f4da;
     }
 
     h2 {
