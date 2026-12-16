@@ -18,6 +18,7 @@ export default function Hangman() {
             <Languages />
             <WordDisplay currentWord={currentWord} />
             <AlphabetView />
+            <button className="new-game">New Game</button>
         </main>
     );
 }
