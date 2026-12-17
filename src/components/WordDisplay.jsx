@@ -1,10 +1,10 @@
 import './WordDisplay.css';
 
-export default function WordDisplay({ currentWord }) {
+export default function WordDisplay({ currentWord, correctLetters }) {
     const displayCurrentWord = currentWord.split('').map((letter, index) => {
         return (
             <span className="letter-tile" key={index}>
-                {letter.toUpperCase()}
+                {correctLetters.includes(letter) && letter.toUpperCase()}
             </span>
         );
     });

@@ -26,7 +26,10 @@ export default function Hangman() {
             <Header />
             <GameMessage />
             <Languages />
-            <WordDisplay currentWord={currentWord} />
+            <WordDisplay
+                currentWord={currentWord}
+                correctLetters={guesses.correctLetters}
+            />
             <AlphabetView
                 setGuessedLetters={setGuessedLetters}
                 guesses={guesses}
