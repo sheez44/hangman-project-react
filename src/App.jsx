@@ -19,13 +19,16 @@ export default function Hangman() {
         incorrectLetters: guessedLetters.filter(
             (letter) => !currentWord.includes(letter)
         ),
+        getIncorrectCount: function () {
+            return this.incorrectLetters.length;
+        },
     };
 
     return (
         <main>
             <Header />
             <GameMessage />
-            <Languages />
+            <Languages incorrectCount={guesses.getIncorrectCount()} />
             <WordDisplay
                 currentWord={currentWord}
                 correctLetters={guesses.correctLetters}
