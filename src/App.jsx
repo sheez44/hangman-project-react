@@ -9,10 +9,17 @@ import WordDisplay from './components/WordDisplay';
 import AlphabetView from './components/AlphabetView';
 
 export default function Hangman() {
-    const [currentWord, setCurrentWord] = useState('React');
+    const [currentWord, setCurrentWord] = useState('react');
     const [guessedLetters, setGuessedLetters] = useState([]);
 
-    console.log('re-render');
+    const guesses = {
+        correctLetters: guessedLetters.filter((letter) =>
+            currentWord.includes(letter)
+        ),
+        incorrectLetters: guessedLetters.filter(
+            (letter) => !currentWord.includes(letter)
+        ),
+    };
 
     return (
         <main>
@@ -20,7 +27,10 @@ export default function Hangman() {
             <GameMessage />
             <Languages />
             <WordDisplay currentWord={currentWord} />
-            <AlphabetView setGuessedLetters={setGuessedLetters} />
+            <AlphabetView
+                setGuessedLetters={setGuessedLetters}
+                guesses={guesses}
+            />
             <button className="new-game">New Game</button>
         </main>
     );

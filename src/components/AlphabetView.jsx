@@ -1,7 +1,10 @@
+import clsx from 'clsx';
+
 import './AlphabetView.css';
 
-export default function AlphabetView({ setGuessedLetters }) {
+export default function AlphabetView({ setGuessedLetters, guesses }) {
     const alphabet = 'abcdefghijklmnopqrstuvwxyz';
+    const { correctLetters, incorrectLetters } = guesses;
 
     function handleClick(letter) {
         setGuessedLetters((prevGuestLetters) =>
@@ -13,7 +16,11 @@ export default function AlphabetView({ setGuessedLetters }) {
 
     const alphabetELements = alphabet.split('').map((letter, index) => (
         <button
-            className="letter-tile"
+            className={clsx(
+                'letter-tile',
+                correctLetters.includes(letter) && 'correct',
+                incorrectLetters.includes(letter) && 'incorrect'
+            )}
             key={index}
             onClick={() => handleClick(letter)}
         >
