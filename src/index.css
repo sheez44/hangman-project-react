@@ -3,6 +3,7 @@
     --bg-color-message-default: #7a5ea7;
     --bg-color-message-success: #10a95b;
     --bg-color-message-error: #ba2a2a;
+    --section-max-width: 350px;
 }
 
 body {

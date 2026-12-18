@@ -1,7 +1,8 @@
 import { useState } from 'react';
 
 import './App.css';
-
+import { languages } from './data/languages';
+import { getFarewellText } from './data/utils';
 import Header from './components/Header';
 import GameMessage from './components/GameMessage';
 import Languages from './components/Languages';
@@ -12,23 +13,44 @@ export default function Hangman() {
     const [currentWord, setCurrentWord] = useState('react');
     const [guessedLetters, setGuessedLetters] = useState([]);
 
+    const correctLetters = guessedLetters.filter((letter) =>
+        currentWord.includes(letter)
+    );
+
+    const incorrectLetters = guessedLetters.filter(
+        (letter) => !currentWord.includes(letter)
+    );
+
+    const incorrectCount = incorrectLetters.length;
+
     const guesses = {
-        correctLetters: guessedLetters.filter((letter) =>
-            currentWord.includes(letter)
-        ),
-        incorrectLetters: guessedLetters.filter(
-            (letter) => !currentWord.includes(letter)
-        ),
-        getIncorrectCount: function () {
-            return this.incorrectLetters.length;
-        },
+        correctLetters,
+        incorrectLetters,
+        incorrectCount,
     };
+
+    const gameWon = currentWord
+        .split('')
+        .every((letter) => guessedLetters.includes(letter));
+    const gameLost = incorrectCount >= languages.length - 1;
+    const isGameOver = gameWon || gameLost;
+    const lastGuess = guessedLetters.at(-1);
+
+    const wrongGuess =
+        lastGuess !== undefined && !currentWord.includes(lastGuess);
+
+    const farewellText =
+        wrongGuess &&
+        getFarewellText(languages[guesses.getIncorrectCount() - 1]?.name);
 
     return (
         <main>
             <Header />
-            <GameMessage />
-            <Languages incorrectCount={guesses.getIncorrectCount()} />
+            <GameMessage
+                message={farewellText}
+                status={isGameOver ? (gameWon ? 'won' : 'lost') : null}
+            />
+            <Languages languages={languages} incorrectCount={incorrectCount} />
             <WordDisplay
                 currentWord={currentWord}
                 correctLetters={guesses.correctLetters}
@@ -37,7 +59,7 @@ export default function Hangman() {
                 setGuessedLetters={setGuessedLetters}
                 guesses={guesses}
             />
-            <button className="new-game">New Game</button>
+            {isGameOver && <button className="new-game">New Game</button>}
         </main>
     );
 }

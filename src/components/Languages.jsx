@@ -1,14 +1,12 @@
-import { languages } from '../data/languages';
 import clsx from 'clsx';
 
 import './Languages.css';
 
-export default function Languages({ incorrectCount }) {
-    console.log(incorrectCount);
+export default function Languages({ languages, incorrectCount }) {
     const languagesEl = languages.map((language, index) => {
         return (
             <span
-                className={clsx(incorrectCount >= index + 1 && 'lost')}
+                className={clsx(index < incorrectCount && 'lost')}
                 key={index}
                 style={{
                     backgroundColor: language.backgroundColor,

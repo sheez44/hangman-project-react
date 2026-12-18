@@ -1,7 +1,7 @@
 header {
     text-align: center;
     width: 100%;
-    max-width: 350px;
+    max-width: var(--section-max-width);
     margin-bottom: 20px;
 
     h1 {
