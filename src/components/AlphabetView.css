@@ -29,5 +29,10 @@
         &.incorrect {
             background-color: var(--bg-color-message-error);
         }
+
+        &.disabled {
+            opacity: 0.5;
+            border: none;
+        }
     }
 }

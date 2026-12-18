@@ -40,8 +40,7 @@ export default function Hangman() {
         lastGuess !== undefined && !currentWord.includes(lastGuess);
 
     const farewellText =
-        wrongGuess &&
-        getFarewellText(languages[guesses.getIncorrectCount() - 1]?.name);
+        wrongGuess && getFarewellText(languages[incorrectCount - 1]?.name);
 
     return (
         <main>
@@ -58,6 +57,7 @@ export default function Hangman() {
             <AlphabetView
                 setGuessedLetters={setGuessedLetters}
                 guesses={guesses}
+                disabled={isGameOver}
             />
             {isGameOver && <button className="new-game">New Game</button>}
         </main>

@@ -36,5 +36,6 @@
         font-style: italic;
         font-size: 16px;
         color: #f9f4da;
+        border: 1px dashed #323232;
     }
 }
