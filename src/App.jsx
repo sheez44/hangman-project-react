@@ -1,8 +1,9 @@
 import { useState } from 'react';
 
 import './App.css';
+import { words } from './data/words';
 import { languages } from './data/languages';
-import { getFarewellText } from './data/utils';
+import { getFarewellText, getRandomWord } from './data/utils';
 import Header from './components/Header';
 import GameMessage from './components/GameMessage';
 import Languages from './components/Languages';
@@ -10,7 +11,7 @@ import WordDisplay from './components/WordDisplay';
 import AlphabetView from './components/AlphabetView';
 
 export default function Hangman() {
-    const [currentWord, setCurrentWord] = useState('react');
+    const [currentWord, setCurrentWord] = useState(() => getRandomWord(words));
     const [guessedLetters, setGuessedLetters] = useState([]);
 
     const correctLetters = guessedLetters.filter((letter) =>
